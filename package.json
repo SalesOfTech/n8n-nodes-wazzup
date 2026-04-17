@@ -1,0 +1,57 @@
+{
+  "name": "n8n-nodes-wazzup",
+  "version": "0.1.0",
+  "description": "n8n community node for Wazzup API",
+  "license": "MIT",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "wazzup",
+    "whatsapp",
+    "telegram"
+  ],
+  "author": "SalesOfTech",
+  "homepage": "https://github.com/SalesOfTech/n8n-nodes-wazzup#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SalesOfTech/n8n-nodes-wazzup.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SalesOfTech/n8n-nodes-wazzup/issues"
+  },
+  "main": "dist/nodes/Wazzup/Wazzup.node.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "tsc -p tsconfig.json && npm run copy-assets",
+    "copy-assets": "cpy \"src/**/*.svg\" dist --parents",
+    "prepack": "npm run clean && npm run build",
+    "dev": "tsc -w -p tsconfig.json",
+    "lint": "echo \"No lint configured\""
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/WazzupApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Wazzup/Wazzup.node.js"
+    ]
+  },
+  "devDependencies": {
+    "cpy-cli": "^5.0.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.8.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
